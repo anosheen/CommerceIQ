@@ -164,3 +164,14 @@ CommerceIQ/
 ## Project Report
 
 For a more detailed discussion of the findings, recommendations, and limitations, see [Business Insights Report](reports/business_insights.md).
+
+## Interactive Tableau Dashboards
+
+Explore all three CommerceIQ dashboards on Tableau Public:
+
+[View CommerceIQ Interactive Dashboards](https://public.tableau.com:9443/views/CommerceIQ/RevenuePerformance?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+
+The workbook includes:
+- Revenue Performance
+- Customer Intelligence
+- Delivery & Customer Satisfaction
