@@ -136,14 +136,14 @@ CommerceIQ/
 │   └── processed/
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
-│   └── 02_data_cleaning.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   └── 03_sql_database_setup.ipynb
 ├── sql/
 ├── dashboards/
 ├── reports/
 │   └── business_insights.md
 ├── scripts/
-├── README.md
-└── commerceiq.db
+└── README.md
 ```
 
 ## Project Limitations
