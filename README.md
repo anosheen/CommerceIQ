@@ -152,7 +152,6 @@ CommerceIQ/
 - Recorded order values do not necessarily represent net business revenue or profit.
 - Repeat purchase rates are influenced by the available observation period.
 - Customer review coverage and duplicate records may affect delivery analysis results.
-- Delivery satisfaction results should be reconciled with the original SQL analysis before final publication.
 - Observed relationships do not establish causation.
 
 ## Future Improvements
