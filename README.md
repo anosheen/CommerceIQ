@@ -59,6 +59,8 @@ Areas of analysis included:
 - Customer purchase frequency
 - Delivery timeliness and customer review scores
 
+The database setup is documented in `03_sql_database_setup.ipynb`.
+
 SQL queries are available in the `sql/` directory.
 
 ### 3. Data Visualization
@@ -75,9 +77,9 @@ Highlights unique customers, repeat customers, and purchase frequency.
 
 **Dashboard 3 — Delivery & Customer Satisfaction**
 
-Compares customer reviews across late and on-time deliveries.
+Compares customer review scores and negative review rates across late and on-time deliveries.
 
-Explore all three CommerceIQ dashboards on Tableau Public:
+Explore the CommerceIQ dashboards on Tableau Public:
 
 [View CommerceIQ Interactive Dashboards](https://public.tableau.com/views/CommerceIQ/DeliveryCustomerSatisfaction)
 
@@ -102,22 +104,29 @@ Explore all three CommerceIQ dashboards on Tableau Public:
 
 The low observed repeat purchase rate suggests an opportunity to investigate customer retention and purchasing behaviour.
 
+However, repeat purchase rates are influenced by the available observation period and do not necessarily reflect long-term customer retention.
+
 ### Delivery & Customer Satisfaction
 
 | Metric | Late Deliveries | On-Time Deliveries |
 |---|---:|---:|
-| Orders | 7,865 | 89,134 |
+| Unique Orders | 7,826 | 88,644 |
 | Average Review Score | 2.57 / 5 | 4.29 / 5 |
+| Negative Review Rate | 53.99% | 9.19% |
 
-Late deliveries were associated with lower customer review scores.
+The delivery analysis covers **96,470 unique delivered orders** with valid actual and estimated delivery dates.
 
-These are observational results, so they do not establish a causal relationship between delivery delays and customer satisfaction.
+Customer reviews were aggregated to the order level to prevent duplicate counting. The negative review rate represents the percentage of reviewed orders with an average review score of 2 or lower.
+
+Late deliveries were associated with lower average review scores and higher negative review rates.
+
+These results are observational and do not establish that delivery delays caused lower customer satisfaction.
 
 ## Business Recommendations
 
 **1. Investigate Customer Retention**
 
-Analyze repeat purchasing patterns by cohort, category, and purchase history to identify potential opportunities for customer engagement.
+Analyze repeat purchasing patterns by cohort, category, and purchase history to identify opportunities for customer engagement.
 
 **2. Improve Delivery Reliability**
 
@@ -129,29 +138,27 @@ Use category-level sales and monthly trends to inform inventory planning, market
 
 ## Repository Structure
 
-```text
-CommerceIQ/
-├── data/
-│   ├── raw/
-│   └── processed/
-├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_data_cleaning.ipynb
-│   └── 03_sql_database_setup.ipynb
-├── sql/
-├── dashboards/
-├── reports/
-│   └── business_insights.md
-├── scripts/
-└── README.md
-```
+    CommerceIQ/
+    ├── data/
+    │   ├── raw/
+    │   └── processed/
+    ├── notebooks/
+    │   ├── 01_data_exploration.ipynb
+    │   ├── 02_data_cleaning.ipynb
+    │   └── 03_sql_database_setup.ipynb
+    ├── sql/
+    ├── dashboards/
+    ├── reports/
+    │   └── business_insights.md
+    └── README.md
 
 ## Project Limitations
 
 - The analysis uses historical transaction data.
 - Recorded order values do not necessarily represent net business revenue or profit.
 - Repeat purchase rates are influenced by the available observation period.
-- Customer review coverage and duplicate records may affect delivery analysis results.
+- Customer review coverage may affect delivery satisfaction analysis.
+- Delivery analysis is limited to orders with valid delivery dates.
 - Observed relationships do not establish causation.
 
 ## Future Improvements
@@ -164,6 +171,4 @@ CommerceIQ/
 
 ## Project Report
 
-For a more detailed discussion of the findings, recommendations, and limitations, see [Business Insights Report](reports/business_insights.md).
-
-
+For a more detailed discussion of the findings, recommendations, and limitations, see the [Business Insights Report](reports/business_insights.md).
