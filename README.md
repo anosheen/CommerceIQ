@@ -77,7 +77,9 @@ Highlights unique customers, repeat customers, and purchase frequency.
 
 Compares customer reviews across late and on-time deliveries.
 
-*Tableau Public dashboard links will be added after publication.*
+Explore all three CommerceIQ dashboards on Tableau Public:
+
+[View CommerceIQ Interactive Dashboards](https://public.tableau.com/views/CommerceIQ/DeliveryCustomerSatisfaction)
 
 ## Key Findings
 
@@ -165,16 +167,4 @@ CommerceIQ/
 
 For a more detailed discussion of the findings, recommendations, and limitations, see [Business Insights Report](reports/business_insights.md).
 
-## Interactive Tableau Dashboards
 
-Explore all three CommerceIQ dashboards on Tableau Public:
-
-
-
-[View CommerceIQ Interactive Dashboards](https://public.tableau.com/views/CommerceIQ/DeliveryCustomerSatisfaction)
-
-
-The workbook includes:
-- Revenue Performance
-- Customer Intelligence
-- Delivery & Customer Satisfaction
