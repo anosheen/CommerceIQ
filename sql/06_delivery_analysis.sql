@@ -1,7 +1,5 @@
 
--- Compare customer satisfaction for late and on-time deliveries
-
-WITH order_review_scores AS (
+WITH reviews_per_order AS (
     SELECT
         order_id,
         AVG(review_score) AS review_score
@@ -11,8 +9,8 @@ WITH order_review_scores AS (
 
 SELECT
     CASE
-        WHEN DATE(o.order_delivered_customer_date)
-             > DATE(o.order_estimated_delivery_date)
+        WHEN o.order_delivered_customer_date >
+             o.order_estimated_delivery_date
         THEN 'Late'
         ELSE 'On Time'
     END AS delivery_status,
@@ -27,20 +25,18 @@ SELECT
                 WHEN r.review_score <= 2 THEN 1
                 ELSE 0
             END
-        ) / COUNT(r.review_score),
+        ) / NULLIF(COUNT(r.review_score), 0),
         2
     ) AS negative_review_percentage
 
 FROM orders AS o
 
-LEFT JOIN order_review_scores AS r
+LEFT JOIN reviews_per_order AS r
     ON o.order_id = r.order_id
 
 WHERE o.order_status = 'delivered'
-  AND o.order_delivered_customer_date IS NOT NULL
-  AND o.order_estimated_delivery_date IS NOT NULL
+    AND o.order_delivered_customer_date IS NOT NULL
+    AND o.order_estimated_delivery_date IS NOT NULL
 
 GROUP BY delivery_status
-
 ORDER BY delivery_status;
-
